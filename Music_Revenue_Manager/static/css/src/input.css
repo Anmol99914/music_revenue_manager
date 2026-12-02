@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: nord --default, night --prefersdark, cupcake, dracula;
+}
+
+/* @plugin "daisyui" {
+  themes: nord --default, dark --prefersdark;
+  root: ":root";
+  include: ;
+  exclude: ;
+  prefix: ;
+  logs: true;
+} */
