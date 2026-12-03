@@ -5,23 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/src/output.css' %}">
-    <title>{% block title %}My amazing site{% endblock %}</title>
+    <title>{% block title %}Music Revenue Manager{% endblock %}</title>
 </head>
 
 <body>
+    {% block navbar %}
     <div id="nav">
         {% include "includes/nav.html" %}
     </div>
-
+    {% endblock %}
+    
     <div id="content">
-        {% block content %}{% endblock %}
+        {% block content %} {% endblock %}
     </div>
 
-    {% block scripts %} {% endblock %}
+    {% block scripts %} 
+<script>
+    const themeSwitch = document.getElementById('toggle-switch');
 
+if (themeSwitch) {
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia(
+        '(prefers-color-scheme: dark)'
+    ).matches;
+
+    const currentTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    themeSwitch.checked = currentTheme === 'dark';
+
+    themeSwitch.addEventListener('change', () => {
+        const newTheme = themeSwitch.checked ? 'dark' : 'light';
+
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+    });
+}
+
+</script>
+    
+    {% endblock %}
+
+    {% block footer %}
      <div id="footer">
         {% include "includes/footer.html" %}
     </div>
+    {% endblock %}
 
 </body>
 </html>

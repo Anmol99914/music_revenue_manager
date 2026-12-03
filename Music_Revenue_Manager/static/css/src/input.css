@@ -1,13 +1,37 @@
 @import "tailwindcss";
+
 @plugin "daisyui" {
-  themes: nord --default, night --prefersdark, cupcake, dracula;
+    themes: light --default, dark;
 }
 
-/* @plugin "daisyui" {
-  themes: nord --default, dark --prefersdark;
-  root: ":root";
-  include: ;
-  exclude: ;
-  prefix: ;
-  logs: true;
-} */
+/* Form spacing */
+.login-form p {
+    @apply mb-5;
+}
+
+/* Labels */
+.login-form p label {
+    @apply block text-sm font-medium text-gray-700 mb-2;
+}
+
+/* Inputs */
+.login-form p input {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg
+           focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+
+/* General form errors */
+.login-form .errorlist {
+    @apply text-sm text-red-600 bg-red-50 border border-red-200
+           rounded-lg px-3 py-2 mb-2 list-none;
+}
+
+/* Input fields with errors */
+.login-form p:has(.errorlist) input {
+    @apply border-red-400 focus:ring-red-500;
+}
+
+/* Non-field errors */
+.login-form .errorlist.nonfield {
+    @apply mb-4;
+}

@@ -1,77 +1,104 @@
+<div class="navbar bg-base-100 text-base-content shadow-sm px-4">
 
-    {% comment %} <div class="dropdown">
-      <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
-        <svg aria-label="Menu" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" /> </svg>
-      </div>
-      <ul
-        tabindex="-1"
-        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li><a>Homepage</a></li>
-        <li><a>Portfolio</a></li>
-        <li><a>About</a></li>
-      </ul>
+    <!-- Left: Brand -->
+    <div class="navbar-start">
+        <a href="/" class="btn btn-ghost text-lg font-bold">
+            🎵 MRM
+        </a>
     </div>
-  </div> {% endcomment %}
-  
- 
-<div class="navbar bg-base-100 shadow-sm">
-  <!-- Left: Home -->
-  <div class="navbar-start">
-    <a class="btn btn-ghost text-xl" href= "/">🏠</a>
-  </div>
 
-  <!-- Center: Title -->
-  <div class="navbar-center">
-    <a class="btn btn-ghost text-xl">Music Revenue Manager</a>
-  </div>
+    <!-- Center: Project Name -->
+    <div class="navbar-center hidden sm:flex">
+        <span class="text-lg font-semibold">
+            Music Revenue Manager
+        </span>
+    </div>
 
-  <!-- Right: Toggle, Search, Notifications -->
-  <div class="navbar-end gap-2">
-    
-    <label class="toggle text-base-content">
-  <input id = "toggle-switch" type="checkbox" value="synthwave" class="theme-controller" />
+    <!-- Right: Actions -->
+    <div class="navbar-end gap-2">
 
-  <svg aria-label="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></g></svg>
+        <!-- Theme Toggle -->
+        <label class="toggle text-base-content">
+            <input id="toggle-switch" type="checkbox" />
 
-  <svg aria-label="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none" stroke="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></g></svg>
+            <svg aria-label="sun" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24">
+                <g stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round"
+                   fill="none">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41
+                    M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2
+                    M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/>
+                </g>
+            </svg>
 
-</label>
-    <button class="btn btn-ghost btn-circle">
-      <svg aria-label="Search" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-      </svg>
-    </button>
+            <svg aria-label="moon" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24">
+                <path d="M12 3a6 6 0 009 9 9 9 0 11-9-9Z"
+                      stroke="currentColor" stroke-width="2"
+                      fill="none"/>
+            </svg>
+        </label>
 
-    <button class="btn btn-ghost btn-circle">
-      <div class="indicator">
-        <svg aria-label="Notifications" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-        </svg>
-        <span class="badge badge-xs badge-primary indicator-item"></span>
-      </div>
-    </button>
-  </div>
+        {% if user.is_authenticated %}
+
+            <!-- Account Dropdown -->
+            <div class="dropdown dropdown-end">
+
+                <div tabindex="0" role="button"
+                     class="btn btn-ghost btn-circle avatar placeholder">
+
+                    <div class="bg-primary text-primary-content rounded-full w-10">
+                        <span class="text-lg font-semibold">
+                            {{ user.username|first|upper }}
+                        </span>
+                    </div>
+
+                </div>
+
+                <ul tabindex="0"
+                    class="menu dropdown-content bg-base-100 rounded-box z-50 mt-3 w-52 p-2 shadow-lg border border-base-300">
+
+                    <li class="menu-title">
+                        {{ user.username }}
+                    </li>
+
+                    <li>
+                        <a href="{% url 'dashboard' %}">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <div class="divider my-1"></div>
+
+                    <li>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit"
+                                    class="text-error w-full text-left">
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+
+                </ul>
+            </div>
+
+        {% else %}
+
+            <!-- Guest Actions -->
+            <a href="{% url 'login' %}"
+               class="btn btn-ghost">
+                Login
+            </a>
+
+            <a href="{% url 'register' %}"
+               class="btn btn-primary">
+                Get Started
+            </a>
+
+        {% endif %}
+
+    </div>
 </div>
-
-{% block scripts %}
-
-<script>
-    const themeSwitch = document.getElementById('toggle-switch');
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const defaultTheme = prefersDark ? 'night' : 'nord';
-    const currentTheme = savedTheme || defaultTheme;
-    
-    document.documentElement.setAttribute('data-theme', currentTheme);
-    themeSwitch.checked = currentTheme === 'night';
-
-    themeSwitch.addEventListener('change', () => {
-        const isChecked = themeSwitch.checked;
-        const newTheme = isChecked ? 'night' : 'nord';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-    });
-</script>
-{% endblock %}
-
-
