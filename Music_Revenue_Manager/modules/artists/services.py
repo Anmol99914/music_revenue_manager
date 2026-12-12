@@ -16,3 +16,10 @@ def update_artist(*, artist, **fields):
 def delete_artist(*, artist):
     artist.delete()
 
+class ArtistError(Exception):
+    pass
+
+def delete_artist(*, artist):
+    if artist.releases.exists():
+        raise ArtistError("This artist has releases. Delete or reassign them first.")
+    artist.delete()

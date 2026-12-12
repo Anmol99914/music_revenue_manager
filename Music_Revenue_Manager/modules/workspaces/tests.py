@@ -90,14 +90,13 @@ class InvitationTests(TestCase):
         with self.assertRaises(InvitationError):
             self._invite(role=Role.OWNER)
 
-    def test_admin_cannot_invite_admin(self):
-        admin_user = User.objects.create_user("adm", "adm@x.com", "pass12345")
-        admin_m = WorkspaceMembership.objects.create(
-            workspace=self.ws, user=admin_user, role=Role.ADMIN
+    def test_manager_cannot_invite(self):
+        mgr_user = User.objects.create_user("mgr", "mgr@x.com", "pass12345")
+        mgr_m = WorkspaceMembership.objects.create(
+            workspace=self.ws, user=mgr_user, role=Role.MANAGER
         )
         with self.assertRaises(InvitationError):
-            invite_member(membership=admin_m, email="new@x.com", role=Role.ADMIN)
-        invite_member(membership=admin_m, email="new@x.com", role=Role.MANAGER)
+            invite_member(membership=mgr_m, email="new@x.com", role=Role.ACCOUNTANT)
 
     def test_duplicate_pending_invitation_blocked(self):
         self._invite()

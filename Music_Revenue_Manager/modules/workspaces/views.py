@@ -56,6 +56,7 @@ def workspace_dashboard(request):
         "workspace": ws,
         "membership": request.membership,
         "artist_count": ws.artists.count(),
+        "release_count": ws.releases.count(),
         "member_count": ws.memberships.count(),
         "pending_count": ws.invitations.filter(
             status=Invitation.Status.PENDING, expires_at__gt=timezone.now()
@@ -63,7 +64,7 @@ def workspace_dashboard(request):
         "recent_artists": ws.artists.order_by("-created_at")[:5],
     })
 
-@workspace_access(roles=[Role.OWNER, Role.ADMIN])
+@workspace_access(roles=[Role.OWNER])
 @never_cache
 def members(request):
     allowed = invitable_roles(request.membership)
@@ -94,7 +95,7 @@ def members(request):
         form = InviteForm(allowed_roles=allowed)
 
     role_help = [
-    {"value": v, "label": l, "desc": ROLE_DESCRIPTIONS[v]}
+    {"value": v, "label": l, **ROLE_DESCRIPTIONS[v]}
     for v, l in form.fields["role"].choices if v in ROLE_DESCRIPTIONS
 ]
 
@@ -108,11 +109,11 @@ def members(request):
         ),
         "role_descriptions": ROLE_DESCRIPTIONS,
         "role_help": role_help,
-        "role_desc_map": {r["value"]: r["desc"] for r in role_help},
+        "role_desc_map": {r["value"]: r["summary"] for r in role_help},
     })
 
 @require_POST
-@workspace_access(roles=[Role.OWNER, Role.ADMIN])
+@workspace_access(roles=[Role.OWNER])
 def invitation_revoke(request, pk):
     # Looked up inside THIS workspace only, so other workspaces' invitations are a 404
     invitation = get_object_or_404(Invitation, pk=pk, workspace=request.workspace)

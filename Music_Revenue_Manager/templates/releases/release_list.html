@@ -1,0 +1,33 @@
+{% extends "workspaces/workspace_base.html" %}
+{% block title %}MRM - Releases{% endblock %}
+{% block page_title %}Releases{% endblock %}
+{% block workspace_content %}
+<div class="mx-auto max-w-6xl">
+  <div class="mb-4 flex items-center justify-between">
+    <p class="text-base-content/70">{{ releases|length }} release{{ releases|length|pluralize }}</p>
+    {% if can_write %}<a href="{% url 'release_create' workspace.slug %}" class="btn btn-primary">New release</a>{% endif %}
+  </div>
+  {% if releases %}
+  <div class="overflow-x-auto rounded-box border border-base-300 bg-base-100">
+    <table class="table">
+      <thead><tr><th>Title</th><th>Artist</th><th>Type</th><th>Release date</th><th>Tracks</th></tr></thead>
+      <tbody>
+      {% for r in releases %}
+        <tr class="hover">
+          <td><a class="link link-hover font-semibold" href="{% url 'release_detail' workspace.slug r.pk %}">{{ r.title }}</a></td>
+          <td>{{ r.artist.name }}</td>
+          <td><span class="badge badge-outline">{{ r.get_release_type_display }}</span></td>
+          <td>{{ r.release_date|date:"M j, Y"|default:"—" }}</td>
+          <td>{{ r.tracks.count }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="rounded-box border border-base-300 bg-base-100 p-10 text-center text-base-content/60">
+    No releases yet.{% if can_write %} Add an artist first, then create a release.{% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

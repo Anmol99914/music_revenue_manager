@@ -26,4 +26,5 @@ urlpatterns = [
     path('accounts/',include('accounts.urls')),
     path("", include("modules.workspaces.urls")),
     path("w/<slug:slug>/artists/", include("modules.artists.urls")),
+    path("w/<slug:slug>/releases/", include("modules.releases.urls")),
 ]

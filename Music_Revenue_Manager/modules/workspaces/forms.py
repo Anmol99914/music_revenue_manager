@@ -33,8 +33,14 @@ class InviteForm(forms.Form):
         ]
 
 ROLE_DESCRIPTIONS = {
-    "owner": "Full control of the workspace.",
-    "admin": "Manages members and invitations, plus everything a Manager can do.",
-    "manager": "Adds and edits artists, releases, contributors and agreements.",
-    "accountant": "Views all data and records revenue, expenses and payments.",
+    "manager": {
+        "summary": "Runs day-to-day work: adds and edits data, but cannot delete.",
+        "can": ["View everything", "Add and edit artists, releases and tracks"],
+        "cannot": ["Delete anything", "Manage members or invitations"],
+    },
+    "accountant": {
+        "summary": "View-only access, suited to a bookkeeper or auditor.",
+        "can": ["View artists, releases and tracks"],
+        "cannot": ["Add, edit or delete anything", "Manage members or invitations"],
+    },
 }

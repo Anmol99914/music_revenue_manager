@@ -39,8 +39,7 @@ Role = WorkspaceMembership.Role
 
 # Who may invite which roles. The Owner role can never be invited.
 INVITABLE_ROLES = {
-    Role.OWNER: {Role.ADMIN, Role.MANAGER, Role.ACCOUNTANT},
-    Role.ADMIN: {Role.MANAGER, Role.ACCOUNTANT},
+    Role.OWNER: {Role.MANAGER, Role.ACCOUNTANT},
 }
 
 

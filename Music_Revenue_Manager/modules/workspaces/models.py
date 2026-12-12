@@ -28,7 +28,6 @@ class Workspace(models.Model):
 class WorkspaceMembership(models.Model):
     class Role(models.TextChoices):
         OWNER = "owner", "Owner"
-        ADMIN = "admin", "Admin"
         MANAGER = "manager", "Manager"
         ACCOUNTANT = "accountant", "Accountant"
 

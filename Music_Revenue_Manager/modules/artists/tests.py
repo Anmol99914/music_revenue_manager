@@ -67,3 +67,13 @@ class ArtistCrudTests(TestCase):
         self.client.force_login(self.owner)
         self.client.post(reverse("artist_create", kwargs=self.kw), {"name": "Good", "phone": "+977 98-4123 4567"})
         self.assertEqual(Artist.objects.get(name="Good").phone, "9841234567")
+
+    def test_manager_can_edit_but_not_delete(self):
+        mgr = User.objects.create_user("mgr", "m@x.com", "pass12345")
+        WorkspaceMembership.objects.create(workspace=self.ws, user=mgr, role=Role.MANAGER)
+        self.client.force_login(mgr)
+        r = self.client.post(reverse("artist_update", kwargs={**self.kw, "pk": self.artist.pk}), {"name": "Sushant S"})
+        self.assertEqual(r.status_code, 302)
+        r = self.client.post(reverse("artist_delete", kwargs={**self.kw, "pk": self.artist.pk}))
+        self.assertEqual(r.status_code, 403)
+        self.assertTrue(Artist.objects.filter(pk=self.artist.pk).exists())

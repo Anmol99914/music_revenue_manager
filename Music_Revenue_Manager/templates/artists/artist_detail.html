@@ -24,8 +24,10 @@
             <div class="flex gap-2">
                 <a href="{% url 'artist_list' workspace.slug %}" class="btn btn-ghost">← Back to artists</a>
                 {% if can_write %}
-                <a href="{% url 'artist_update' workspace.slug artist.pk %}" class="btn">Edit</a>
-                <a href="{% url 'artist_delete' workspace.slug artist.pk %}" class="btn btn-error btn-outline">Delete</a>
+                    <a href="{% url 'artist_update' workspace.slug artist.pk %}" class="btn">Edit</a>
+                    {% if can_delete %}
+                        <a href="{% url 'artist_delete' workspace.slug artist.pk %}" class="btn btn-error btn-outline">Delete</a>
+                    {% endif %}
                 {% endif %}
             </div>
         </div>

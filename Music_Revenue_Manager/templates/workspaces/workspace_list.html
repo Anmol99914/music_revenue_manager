@@ -3,15 +3,6 @@
 
 {% block content %}
 <div class="mx-auto max-w-4xl px-4 py-12">
-    {% if messages %}
-<div class="mb-6 space-y-2">
-    {% for message in messages %}
-    <div role="alert" class="alert {% if message.tags == 'error' %}alert-error{% elif message.tags == 'success' %}alert-success{% else %}alert-info{% endif %}">
-        <span>{{ message }}</span>
-    </div>
-    {% endfor %}
-</div>
-{% endif %}
 
 {% if invitations %}
 <section class="mb-10 rounded-2xl border border-primary/40 bg-primary/5 p-6">

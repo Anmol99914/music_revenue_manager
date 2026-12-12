@@ -19,14 +19,14 @@
         </div>
         <div class="rounded-2xl border border-base-300 bg-base-100 p-6">
             <p class="text-sm font-semibold text-base-content/60">Total releases</p>
-            <p class="mt-2 text-4xl font-extrabold">0</p>
+            <p class="mt-2 text-4xl font-extrabold">{{ release_count }}</p>
         </div>
         <div class="rounded-2xl border border-base-300 bg-base-100 p-6">
             <p class="text-sm font-semibold text-base-content/60">Total revenue</p>
             <p class="mt-2 text-4xl font-extrabold">NPR 0.00</p>
         </div>
         <div class="rounded-2xl border border-base-300 bg-base-100 p-6">
-            <p class="text-sm font-semibold text-base-content/60">Pending royalties</p>
+            <p class="text-sm font-semibold text-base-content/60">Total expenses</p>
             <p class="mt-2 text-4xl font-extrabold">NPR 0.00</p>
         </div>
     </div>
@@ -36,7 +36,7 @@
         <p class="mt-6 pb-4 text-center text-base-content/60">No transactions yet. Revenue you record will appear here.</p>
     </div>
 
-    <section class="rounded-2xl border border-base-300 bg-base-100 p-6">
+    <section class="mt-8 rounded-2xl border border-base-300 bg-base-100 p-6">
   <div class="flex items-center justify-between">
     <h2 class="text-xl font-bold">Recent artists</h2>
     <a href="{% url 'artist_list' workspace.slug %}" class="link link-hover text-sm">View all</a>

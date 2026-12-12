@@ -1,0 +1,50 @@
+from django.db import transaction
+from django.db.models import Max
+
+from .models import Release, Track
+
+@transaction.atomic
+def create_release(*, workspace, artist, title, release_type, release_date=None):
+    release = Release.objects.create(
+        workspace=workspace, artist=artist, title=title,
+        release_type=release_type, release_date=release_date,
+    )
+    if release_type == Release.Type.SINGLE:
+        add_track(release=release, title=title)
+    return release
+
+
+@transaction.atomic
+def update_release(*, release, **fields):
+    for key, value in fields.items():
+        setattr(release, key, value)
+    release.save()
+    if release.release_type == Release.Type.SINGLE:
+        _sync_single_track(release)
+    return release
+
+def _sync_single_track(release):
+    track = release.tracks.first()
+    if track is None:
+        add_track(release=release, title=release.title)
+    elif track.title != release.title:
+        track.title = release.title
+        track.save()
+
+def delete_release(*, release):
+    release.delete()   # tracks are removed with it
+
+@transaction.atomic
+def add_track(*, release, title):
+    last = release.tracks.aggregate(m=Max("track_number"))["m"] or 0
+    return Track.objects.create(release=release, title=title, track_number=last + 1)
+
+
+def update_track(*, track, title):
+    track.title = title
+    track.save()
+    return track
+
+
+def delete_track(*, track):
+    track.delete()

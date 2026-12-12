@@ -1,0 +1,22 @@
+{% if messages %}
+<div class="toast toast-top toast-end z-50 mt-16">
+    {% for message in messages %}
+    <div data-toast data-timeout="{% if message.tags == 'error' %}8000{% else %}4000{% endif %}"
+         role="alert"
+         class="alert {% if message.tags == 'error' %}alert-error{% elif message.tags == 'success' %}alert-success{% elif message.tags == 'warning' %}alert-warning{% else %}alert-info{% endif %} shadow-lg transition-opacity duration-500">
+        <span>{{ message }}</span>
+        <button type="button" data-toast-close class="btn btn-ghost btn-xs btn-circle" aria-label="Dismiss">✕</button>
+    </div>
+    {% endfor %}
+</div>
+<script>
+    document.querySelectorAll("[data-toast]").forEach(function (toast) {
+        function dismiss() {
+            toast.classList.add("opacity-0");
+            setTimeout(function () { toast.remove(); }, 500);
+        }
+        toast.querySelector("[data-toast-close]").addEventListener("click", dismiss);
+        setTimeout(dismiss, parseInt(toast.dataset.timeout, 10));
+    });
+</script>
+{% endif %}
