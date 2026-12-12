@@ -1,0 +1,14 @@
+{% extends "workspaces/workspace_base.html" %}
+{% block title %}MRM - Delete expense{% endblock %}
+{% block page_title %}Delete expense{% endblock %}
+{% block workspace_content %}
+<div class="mx-auto max-w-lg rounded-box border border-base-300 bg-base-100 p-6">
+  <h2 class="text-lg font-bold">Delete “{{ expense.description }}”?</h2>
+  <p class="mt-2 text-base-content/70">NPR {{ expense.amount|floatformat:"2g" }} will be removed from your total. This cannot be undone.</p>
+  <form method="post" class="mt-5 flex gap-2">
+    {% csrf_token %}
+    <button class="btn btn-error">Yes, delete</button>
+    <a href="{% url 'expense_list' workspace.slug %}" class="btn btn-ghost">Cancel</a>
+  </form>
+</div>
+{% endblock %}

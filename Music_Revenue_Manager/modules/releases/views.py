@@ -8,7 +8,7 @@ from .forms import ReleaseForm, TrackForm
 from .models import Release, Track
 from .services import (
     add_track, create_release, delete_release, delete_track,
-    update_release, update_track,
+    update_release, update_track,ReleaseError
 )
 from modules.artists.views import WRITE_ROLES, _ctx, _membership, _require_delete, _require_write 
 
@@ -74,7 +74,11 @@ def release_delete(request, slug, pk):
     _require_delete(m)
     release = _release(m, pk)
     if request.method == "POST":
-        delete_release(release=release)
+        try:
+            delete_release(release=release)
+        except ReleaseError as e:
+            messages.error(request, str(e))
+            return redirect("release_detail", slug=slug, pk=release.pk)
         messages.success(request, "Release deleted.")
         return redirect("release_list", slug=slug)
     return render(request, "releases/release_confirm_delete.html", _ctx(request, m, release=release, active="releases"))

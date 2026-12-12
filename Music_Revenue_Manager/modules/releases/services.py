@@ -48,3 +48,12 @@ def update_track(*, track, title):
 
 def delete_track(*, track):
     track.delete()
+
+class ReleaseError(Exception):
+    pass
+
+
+def delete_release(*, release):
+    if release.expenses.exists():
+        raise ReleaseError("This release has expenses recorded. Delete or unlink them first.")
+    release.delete()

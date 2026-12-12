@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'modules.workspaces',
     'modules.artists',
     'modules.releases',
+    'modules.expenses'
 ]
 
 MIDDLEWARE = [

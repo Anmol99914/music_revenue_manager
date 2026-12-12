@@ -19,6 +19,7 @@ from .services import (
     revoke_invitation,
     send_invitation_email,
 )
+from django.db.models import Sum
 
 
 Role = WorkspaceMembership.Role
@@ -62,6 +63,7 @@ def workspace_dashboard(request):
             status=Invitation.Status.PENDING, expires_at__gt=timezone.now()
         ).count(),
         "recent_artists": ws.artists.order_by("-created_at")[:5],
+        "total_expenses": ws.expenses.aggregate(t=Sum("amount"))["t"] or 0,
     })
 
 @workspace_access(roles=[Role.OWNER])

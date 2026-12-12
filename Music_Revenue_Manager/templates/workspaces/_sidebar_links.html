@@ -33,3 +33,10 @@
     💿 Releases
   </a>
 </li>
+
+<li>
+  <a href="{% url 'expense_list' slug=request.workspace.slug %}"
+     class="{% if '/expenses/' in request.path %}menu-active{% endif %}">
+    🧾 Expenses
+  </a>
+</li>
