@@ -2,7 +2,7 @@ from django import forms
 
 from modules.artists.models import Artist
 from .models import Release, Track
-
+from datetime import date, timedelta
 
 class ReleaseForm(forms.ModelForm):
     class Meta:
@@ -19,6 +19,7 @@ class ReleaseForm(forms.ModelForm):
         for name, f in self.fields.items():
             base = "select select-bordered" if isinstance(f.widget, forms.Select) else "input input-bordered"
             f.widget.attrs.setdefault("class", f"{base} w-full")
+
 
     def clean(self):
         cleaned = super().clean()
@@ -48,6 +49,17 @@ class ReleaseForm(forms.ModelForm):
             cleaned["title"] = title
 
         return cleaned
+    
+
+    def clean_release_date(self):
+        d = self.cleaned_data.get("release_date")
+        if d is None:
+            return d
+        if d.year < 1950:
+            raise forms.ValidationError("Release date looks too far in the past.")
+        if d > date.today() + timedelta(days=730):
+            raise forms.ValidationError("Release date can be at most 2 years in the future.")
+        return d
 class TrackForm(forms.ModelForm):
     class Meta:
         model = Track

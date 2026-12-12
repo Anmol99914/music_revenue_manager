@@ -48,14 +48,13 @@ def release_create(request, slug):
     if request.method == "POST" and form.is_valid():
         release = create_release(workspace=m.workspace, **form.cleaned_data)
         if release.release_type == Release.Type.SINGLE:
-                messages.success(request, f"Single “{release.title}” created.")
+            messages.success(request, f"Single “{release.title}” created.")
         else:
             messages.success(request, f"Release “{release.title}” created. Now add its tracks.")
-        
-        messages.success(request, f"Release “{release.title}” created. Now add its tracks.")
         return redirect("release_detail", slug=slug, pk=release.pk)
-    return render(request, "releases/release_form.html", _ctx(request, m, form=form, title="New release", active="releases"))
-    
+    return render(request, "releases/release_form.html",
+                  _ctx(request, m, form=form, title="New release", active="releases"))
+
 @login_required
 def release_update(request, slug, pk):
     m = _membership(request, slug)

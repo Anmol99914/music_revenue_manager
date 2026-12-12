@@ -93,3 +93,9 @@ class ReleaseTests(TestCase):
         self.assertEqual(r.status_code, 403)
         self.assertTrue(Release.objects.filter(pk=rel.pk).exists())
 
+    def test_absurd_release_date_rejected(self):
+        self.client.force_login(self.owner)
+        r = self.client.post(reverse("release_create", kwargs=self.kw),
+            {"artist": self.artist.pk, "title": "Old", "release_type": "single", "release_date": "1800-01-01"})
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(Release.objects.filter(title="Old").exists())
