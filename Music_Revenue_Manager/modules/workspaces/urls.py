@@ -10,4 +10,5 @@ urlpatterns = [
     path("invitations/<int:pk>/decline/", views.invitation_decline, name="invitation_decline"),
     path("w/<slug:slug>/members/", views.members, name="workspace_members"),
     path("w/<slug:slug>/invitations/<int:pk>/revoke/", views.invitation_revoke, name="invitation_revoke"),
+    path("<slug:slug>/edit/", views.workspace_edit, name="workspace_edit"),
 ]

@@ -54,6 +54,27 @@ class WorkspaceAccessTests(TestCase):
         self.assertContains(response, "Rahul Music Studio")
         self.assertNotContains(response, "Anmol Records")
 
+    def test_owner_can_rename_workspace(self):
+        self.client.force_login(self.anmol)
+        r = self.client.post(reverse("workspace_edit", kwargs={"slug": self.ws.slug}), {"name": "Anmol Music"})
+        self.assertEqual(r.status_code, 302)
+        self.ws.refresh_from_db()
+        self.assertEqual(self.ws.name, "Anmol Music")
+
+    def test_manager_cannot_rename_workspace(self):
+        from .models import WorkspaceMembership as WM
+        WM.objects.create(workspace=self.ws, user=self.rahul, role=WM.Role.MANAGER)
+        self.client.force_login(self.rahul)
+        r = self.client.post(reverse("workspace_edit", kwargs={"slug": self.ws.slug}), {"name": "Hacked"})
+        self.assertEqual(r.status_code, 403)
+
+    def test_rename_updates_slug(self):
+        self.client.force_login(self.anmol)
+        self.client.post(reverse("workspace_edit", kwargs={"slug": self.ws.slug}), {"name": "Demo Music"})
+        self.ws.refresh_from_db()
+        self.assertEqual(self.ws.slug, "demo-music")
+        old = reverse("workspace_dashboard", kwargs={"slug": "anmol-records"})
+        self.assertEqual(self.client.get(old).status_code, 404)
 
 from datetime import timedelta
 

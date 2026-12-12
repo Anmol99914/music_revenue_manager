@@ -2535,6 +2535,9 @@
   .cursor-help {
     cursor: help;
   }
+  .cursor-pointer {
+    cursor: pointer;
+  }
   .scroll-pt-20 {
     scroll-padding-top: calc(var(--spacing) * 20);
   }
@@ -2616,8 +2619,14 @@
     margin-block-start: calc(calc(var(--spacing) * 8) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 8) * calc(1 - var(--tw-space-y-reverse)));
   }
+  .gap-x-5 {
+    column-gap: calc(var(--spacing) * 5);
+  }
   .gap-x-12 {
     column-gap: calc(var(--spacing) * 12);
+  }
+  .gap-y-2 {
+    row-gap: calc(var(--spacing) * 2);
   }
   .gap-y-14 {
     row-gap: calc(var(--spacing) * 14);
@@ -2835,6 +2844,12 @@
   }
   .fill-current {
     fill: currentcolor;
+  }
+  @layer daisyui.l1.l2 {
+    .checkbox-sm {
+      padding: 0.1875rem;
+      --size: calc(var(--size-selector, 0.25rem) * 5);
+    }
   }
   .p-2 {
     padding: calc(var(--spacing) * 2);

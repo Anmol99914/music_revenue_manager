@@ -40,3 +40,12 @@
     🧾 Expenses
   </a>
 </li>
+
+{% if request.membership.role == 'owner' %}
+<li>
+  <a href="{% url 'workspace_edit' slug=request.workspace.slug %}"
+     class="{% if '/edit/' in request.path and '/artists/' not in request.path and '/releases/' not in request.path and '/expenses/' not in request.path %}menu-active{% endif %}">
+    ⚙️ Settings
+  </a>
+</li>
+{% endif %}

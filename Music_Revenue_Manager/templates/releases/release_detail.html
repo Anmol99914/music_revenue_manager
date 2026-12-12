@@ -8,7 +8,7 @@
       <div>
         <h2 class="text-2xl font-extrabold">{{ release.title }}</h2>
         <p class="mt-1 text-base-content/70">
-          by <a class="link link-hover" href="{% url 'artist_detail' workspace.slug release.artist.pk %}">{{ release.artist.name }}</a>
+          by <a class="link link-hover" href="{% url 'artist_detail' workspace.slug release.artist.pk %}">{{ release.credit }}</a>
           · <span class="badge badge-outline">{{ release.get_release_type_display }}</span>
           · {{ release.release_date|date:"M j, Y"|default:"No release date" }}
         </p>

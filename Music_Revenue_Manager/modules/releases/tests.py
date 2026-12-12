@@ -99,3 +99,24 @@ class ReleaseTests(TestCase):
             {"artist": self.artist.pk, "title": "Old", "release_type": "single", "release_date": "1800-01-01"})
         self.assertEqual(r.status_code, 200)
         self.assertFalse(Release.objects.filter(title="Old").exists())
+    
+    def test_featured_artists_saved(self):
+        feat = Artist.objects.create(workspace=self.ws, name="Guest")
+        self.client.force_login(self.owner)
+        self.client.post(reverse("release_create", kwargs=self.kw),
+            {"artist": self.artist.pk, "featured_artists": [feat.pk], "title": "Duet", "release_type": "single"})
+        self.assertEqual(Release.objects.get(title="Duet").credit, "Sushant feat. Guest")
+
+    def test_primary_cannot_also_be_featured(self):
+        self.client.force_login(self.owner)
+        r = self.client.post(reverse("release_create", kwargs=self.kw),
+            {"artist": self.artist.pk, "featured_artists": [self.artist.pk], "title": "Bad", "release_type": "single"})
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(Release.objects.filter(title="Bad").exists())
+
+    def test_featured_artist_cannot_be_deleted(self):
+        feat = Artist.objects.create(workspace=self.ws, name="Guest")
+        rel = create_release(workspace=self.ws, artist=self.artist, title="Duet",
+                            release_type="single", featured_artists=[feat])
+        with self.assertRaises(ArtistError):
+            delete_artist(artist=feat)

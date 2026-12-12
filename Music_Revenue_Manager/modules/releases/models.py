@@ -19,6 +19,14 @@ class Release(models.Model):
     release_date = models.DateField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    featured_artists = models.ManyToManyField(
+    "artists.Artist", blank=True, related_name="featured_releases"
+    )
+    
+    @property
+    def credit(self):
+        names = [a.name for a in self.featured_artists.all()]
+        return self.artist.name + (f" feat. {', '.join(names)}" if names else "")
 
     class Meta:
         ordering = ["-created_at"]

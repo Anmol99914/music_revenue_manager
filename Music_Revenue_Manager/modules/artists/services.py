@@ -20,6 +20,6 @@ class ArtistError(Exception):
     pass
 
 def delete_artist(*, artist):
-    if artist.releases.exists():
-        raise ArtistError("This artist has releases. Delete or reassign them first.")
+    if artist.releases.exists() or artist.featured_releases.exists():
+        raise ArtistError("This artist is credited on releases. Remove them from those releases first.")
     artist.delete()

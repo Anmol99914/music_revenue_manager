@@ -62,6 +62,32 @@
                 </div>
             </dl>
         </section>
+
+            <!-- Releases -->
+    <section class="rounded-2xl border border-base-300 bg-base-100 p-6">
+        <h3 class="text-sm font-semibold uppercase tracking-wide text-base-content/60">Releases</h3>
+        {% if primary_releases or featured_releases %}
+        <ul class="mt-3 divide-y divide-base-300">
+            {% for r in primary_releases %}
+            <li class="flex items-center justify-between py-2">
+                <a class="link link-hover font-semibold" href="{% url 'release_detail' workspace.slug r.pk %}">{{ r.title }}</a>
+                <span class="badge badge-primary badge-outline">Primary</span>
+            </li>
+            {% endfor %}
+            {% for r in featured_releases %}
+            <li class="flex items-center justify-between py-2">
+                <span>
+                    <a class="link link-hover font-semibold" href="{% url 'release_detail' workspace.slug r.pk %}">{{ r.title }}</a>
+                    <span class="text-sm text-base-content/60">by {{ r.artist.name }}</span>
+                </span>
+                <span class="badge badge-outline">Featured</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="mt-3 text-base-content/50">No releases yet.</p>
+        {% endif %}
+    </section>
     </div>
 
 </div>

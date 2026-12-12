@@ -18,6 +18,7 @@ from .services import (
     pending_invitations_for,
     revoke_invitation,
     send_invitation_email,
+    rename_workspace,
 )
 from django.db.models import Sum
 
@@ -64,6 +65,17 @@ def workspace_dashboard(request):
         ).count(),
         "recent_artists": ws.artists.order_by("-created_at")[:5],
         "total_expenses": ws.expenses.aggregate(t=Sum("amount"))["t"] or 0,
+    })
+
+@workspace_access(roles=[Role.OWNER])
+def workspace_edit(request):
+    form = WorkspaceForm(request.POST or None, initial={"name": request.workspace.name})
+    if request.method == "POST" and form.is_valid():
+        rename_workspace(workspace=request.workspace, name=form.cleaned_data["name"])
+        messages.success(request, "Workspace updated.")
+        return redirect("workspace_dashboard", slug=request.workspace.slug)
+    return render(request, "workspaces/workspace_edit.html", {
+        "workspace": request.workspace, "form": form,
     })
 
 @workspace_access(roles=[Role.OWNER])

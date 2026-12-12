@@ -7,16 +7,69 @@
   {% for field in form %}
   <div>
     <label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>
-    {{ field }}
+
+    {% if field.name == "featured_artists" %}
+      <p id="featured-hint" class="text-sm text-base-content/60">Select a primary artist first.</p>
+      <div id="featured-box" class="hidden flex-wrap gap-x-5 gap-y-2 rounded-box border border-base-300 p-3">
+        {% for cb in field %}
+        <label class="flex cursor-pointer items-center gap-2" data-artist-id="{{ cb.data.value }}">
+          {{ cb.tag }} <span>{{ cb.choice_label }}</span>
+        </label>
+        {% endfor %}
+        <p id="featured-empty" class="hidden text-sm text-base-content/60">No other artists to feature.</p>
+      </div>
+    {% else %}
+      {{ field }}
+    {% endif %}
+
     {% for e in field.errors %}<p class="mt-1 text-sm text-error">{{ e }}</p>{% endfor %}
   </div>
   {% endfor %}
+
   {% if not form.artist.field.queryset.exists %}
   <p class="text-sm text-warning">You need at least one artist first. <a class="link" href="{% url 'artist_create' workspace.slug %}">Add an artist</a>.</p>
   {% endif %}
+
   <div class="flex gap-2 pt-2">
     <button class="btn btn-primary">Save</button>
     <a href="{% url 'release_list' workspace.slug %}" class="btn btn-ghost">Cancel</a>
   </div>
 </form>
+
+<script>
+(function () {
+  var primary = document.getElementById("id_artist");
+  var box = document.getElementById("featured-box");
+  var hint = document.getElementById("featured-hint");
+  var empty = document.getElementById("featured-empty");
+  if (!primary || !box) return;
+
+  var labels = box.querySelectorAll("label[data-artist-id]");
+
+  function update() {
+    var chosen = primary.value;
+    if (!chosen) {
+      hint.classList.remove("hidden");
+      box.classList.add("hidden");
+      box.classList.remove("flex");
+      labels.forEach(function (l) { l.querySelector("input").checked = false; });
+      return;
+    }
+    var visible = 0;
+    labels.forEach(function (l) {
+      var isPrimary = l.dataset.artistId === chosen;
+      l.classList.toggle("hidden", isPrimary);
+      l.classList.toggle("flex", !isPrimary);
+      if (isPrimary) { l.querySelector("input").checked = false; } else { visible++; }
+    });
+    empty.classList.toggle("hidden", visible > 0);
+    hint.classList.add("hidden");
+    box.classList.remove("hidden");
+    box.classList.add("flex");
+  }
+
+  primary.addEventListener("change", update);
+  update();
+})();
+</script>
 {% endblock %}

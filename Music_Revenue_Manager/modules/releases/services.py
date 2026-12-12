@@ -57,3 +57,27 @@ def delete_release(*, release):
     if release.expenses.exists():
         raise ReleaseError("This release has expenses recorded. Delete or unlink them first.")
     release.delete()
+
+@transaction.atomic
+def create_release(*, workspace, artist, title, release_type, release_date=None, featured_artists=()):
+    release = Release.objects.create(
+        workspace=workspace, artist=artist, title=title,
+        release_type=release_type, release_date=release_date,
+    )
+    release.featured_artists.set(featured_artists)
+    if release_type == Release.Type.SINGLE:
+        add_track(release=release, title=title)
+    return release
+
+
+@transaction.atomic
+def update_release(*, release, **fields):
+    featured = fields.pop("featured_artists", None)
+    for key, value in fields.items():
+        setattr(release, key, value)
+    release.save()
+    if featured is not None:
+        release.featured_artists.set(featured)
+    if release.release_type == Release.Type.SINGLE:
+        _sync_single_track(release)
+    return release

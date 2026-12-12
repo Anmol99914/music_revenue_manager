@@ -11,14 +11,19 @@ from .models import Invitation, Workspace, WorkspaceMembership
 from django.core.mail import send_mail
 from django.urls import reverse
 
-def _unique_slug(name: str) -> str:
+from django.utils.text import slugify
+
+
+def _unique_slug(name, exclude_pk=None):
     base = slugify(name) or "workspace"
     slug, n = base, 2
-    while Workspace.objects.filter(slug=slug).exists():
+    qs = Workspace.objects.all()
+    if exclude_pk is not None:
+        qs = qs.exclude(pk=exclude_pk)
+    while qs.filter(slug=slug).exists():
         slug = f"{base}-{n}"
         n += 1
     return slug
-
 
 @transaction.atomic
 def create_workspace(*, user, name: str) -> Workspace:
@@ -157,3 +162,11 @@ def send_invitation_email(*, invitation, request):
         from_email=None,
         recipient_list=[invitation.email],
     )
+
+
+
+def rename_workspace(*, workspace, name):
+    workspace.name = name
+    workspace.slug = _unique_slug(name, workspace.pk)
+    workspace.save(update_fields=["name", "slug"])
+    return workspace

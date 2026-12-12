@@ -7,19 +7,31 @@ from datetime import date, timedelta
 class ReleaseForm(forms.ModelForm):
     class Meta:
         model = Release
-        fields = ["artist", "title", "release_type", "release_date"]
-        widgets = {"release_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
-
+        fields = ["artist", "featured_artists", "title", "release_type", "release_date"]
+        widgets = {
+            "release_date": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "featured_artists": forms.CheckboxSelectMultiple,
+        }
     def __init__(self, *args, workspace, **kwargs):
         super().__init__(*args, **kwargs)
         self.workspace = workspace
+
+        workspace_artists = Artist.objects.filter(workspace=workspace)
+
         # Only this workspace's artists can be chosen
-        self.fields["artist"].queryset = Artist.objects.filter(workspace=workspace)
+        self.fields["artist"].queryset = workspace_artists
+        self.fields["artist"].label = "Primary artist"
         self.fields["artist"].empty_label = "Select an artist"
+
+        self.fields["featured_artists"].queryset = workspace_artists
+        self.fields["featured_artists"].required = False
+
         for name, f in self.fields.items():
+            if isinstance(f.widget, forms.CheckboxSelectMultiple):
+                f.widget.attrs.setdefault("class", "checkbox checkbox-sm")
+                continue
             base = "select select-bordered" if isinstance(f.widget, forms.Select) else "input input-bordered"
             f.widget.attrs.setdefault("class", f"{base} w-full")
-
 
     def clean(self):
         cleaned = super().clean()
@@ -47,6 +59,10 @@ class ReleaseForm(forms.ModelForm):
             if qs.exists():
                 self.add_error("title", "This artist already has a release with this title.")
             cleaned["title"] = title
+            
+        featured = cleaned.get("featured_artists")
+        if featured and artist and artist in featured:
+            self.add_error("featured_artists", "The primary artist can't also be a featured artist.")
 
         return cleaned
     

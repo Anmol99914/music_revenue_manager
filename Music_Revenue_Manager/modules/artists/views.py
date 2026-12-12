@@ -50,13 +50,16 @@ def artist_list(request, slug):
     artists = Artist.objects.filter(workspace=m.workspace)
     return render(request, "artists/artist_list.html", _ctx(request, m, artists=artists))
 
-
 @login_required
 def artist_detail(request, slug, pk):
     m = _membership(request, slug)
     artist = get_object_or_404(Artist, pk=pk, workspace=m.workspace)
-    return render(request, "artists/artist_detail.html", _ctx(request, m, artist=artist))
-
+    return render(request, "artists/artist_detail.html", _ctx(
+        request, m,
+        artist=artist,
+        primary_releases=artist.releases.all(),
+        featured_releases=artist.featured_releases.select_related("artist"),
+    ))
 
 @login_required
 def artist_create(request, slug):
@@ -88,6 +91,7 @@ def artist_delete(request, slug, pk):
     m = _membership(request, slug)
     _require_delete(m)
     artist = get_object_or_404(Artist, pk=pk, workspace=m.workspace)
+
     if request.method == "POST":
         try:
             delete_artist(artist=artist)
@@ -96,4 +100,9 @@ def artist_delete(request, slug, pk):
             return redirect("artist_list", slug=slug)
         messages.success(request, "Artist deleted.")
         return redirect("artist_list", slug=slug)
-    
+
+    return render(
+        request,
+        "artists/artist_confirm_delete.html",
+        _ctx(request, m, artist=artist),
+    )

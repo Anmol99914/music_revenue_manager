@@ -77,3 +77,13 @@ class ArtistCrudTests(TestCase):
         r = self.client.post(reverse("artist_delete", kwargs={**self.kw, "pk": self.artist.pk}))
         self.assertEqual(r.status_code, 403)
         self.assertTrue(Artist.objects.filter(pk=self.artist.pk).exists())
+
+    def test_artist_detail_shows_primary_and_featured(self):
+        from modules.releases.services import create_release
+        guest = Artist.objects.create(workspace=self.ws, name="Guest")
+        create_release(workspace=self.ws, artist=self.artist, title="Duet",
+                    release_type="single", featured_artists=[guest])
+        self.client.force_login(self.owner)
+        r = self.client.get(reverse("artist_detail", kwargs={**self.kw, "pk": guest.pk}))
+        self.assertEqual(list(r.context["featured_releases"])[0].title, "Duet")
+        self.assertEqual(r.context["primary_releases"].count(), 0)

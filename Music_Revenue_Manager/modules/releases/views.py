@@ -27,7 +27,7 @@ def _single_guard(request, release, slug):
 @login_required
 def release_list(request, slug):
     m = _membership(request, slug)
-    releases = Release.objects.filter(workspace=m.workspace).select_related("artist")
+    releases = Release.objects.filter(workspace=m.workspace).select_related("artist").prefetch_related("featured_artists")
     return render(request, "releases/release_list.html", _ctx(request, m, releases=releases, active="releases"))
 
 
