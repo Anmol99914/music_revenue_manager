@@ -1,43 +1,38 @@
-{% extends 'base.html' %}
+{% extends "auth_base.html" %}
 
-{% block title %}MRM - Login{% endblock %}
+{% block title %}MRM - Sign In{% endblock %}
 
-{% block navbar %}{% endblock %}
-
-{% block content %}
-
-<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4 py-8">
-    <form method="post" action="{% url 'login' %}"
-          class="login-form w-full max-w-md bg-white p-8 rounded-xl shadow-lg">
-
-        {% csrf_token %}
-
-        <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">
-            Welcome Back
-        </h1>
-
-        {{ form.as_p }}
-
-        <button type="submit"
-                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">
-            Login
-        </button>
-        <a href = "{% url 'password_reset' %}" class="text-blue-600 hover:text-blue-800 text-center block mt-4">
-            Forgot Password?
-        </a>
-
-        <p class="text-gray-600 text-center mt-4">
-            Don't have an account?
-            <a href="{% url 'register' %}"
-               class="text-blue-600 hover:text-blue-800 font-medium">
-                Register Here
-            </a>
-        </p>
-
-    </form>
-
-</div>
-
+{% block nav_cta %}
+    <span class="hidden text-[17px] text-base-content/70 sm:inline">New to MRM?</span>
+    <a href="{% url 'register' %}" class="btn btn-primary h-12 rounded-full px-7 text-base font-bold">Sign Up Free</a>
 {% endblock %}
 
-{% block footer %}{% endblock %}
+{% block auth_content %}
+<form method="post" action="{% url 'login' %}"
+      class="login-form w-full max-w-md rounded-3xl border border-base-300 bg-base-100 p-8 shadow-xl sm:p-10">
+
+    {% csrf_token %}
+
+    <h1 class="text-3xl font-extrabold tracking-tight">Sign in</h1>
+    <p class="mb-8 mt-2 text-base-content/70">Welcome back. Pick up where you left off.</p>
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-primary btn-big mt-2 w-full">
+        Sign In
+    </button>
+
+    {# RESERVED: social sign-in options (Google, etc.) go here later #}
+
+    <a href="{% url 'password_reset' %}"
+       class="mt-5 block text-center font-semibold text-primary hover:underline">
+        Forgot Password?
+    </a>
+
+    <p class="mt-4 text-center text-base-content/70">
+        Don't have an account?
+        <a href="{% url 'register' %}" class="font-semibold text-primary hover:underline">Register Here</a>
+    </p>
+
+</form>
+{% endblock %}

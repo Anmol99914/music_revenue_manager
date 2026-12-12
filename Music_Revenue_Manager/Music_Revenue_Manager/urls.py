@@ -24,4 +24,6 @@ urlpatterns = [
     path('accounts/login/', CustomLoginView.as_view(), name='login'),
     path('accounts/', include('django.contrib.auth.urls')),
     path('accounts/',include('accounts.urls')),
+    path("", include("modules.workspaces.urls")),
+    path("w/<slug:slug>/artists/", include("modules.artists.urls")),
 ]

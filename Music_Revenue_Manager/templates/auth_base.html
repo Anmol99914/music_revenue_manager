@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+{# data-theme="light" keeps auth pages light even if the visitor's theme is dark #}
+<div data-theme="light"
+     class="flex min-h-screen flex-col bg-base-200 text-base-content"
+     style="background-image: radial-gradient(60% 50% at 50% 0%, rgba(0,115,230,.14), transparent 70%);">
+
+    <!-- Header -->
+    <header class="border-b border-base-300 bg-base-100/90 backdrop-blur">
+        <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
+            <a href="{% url 'home' %}" class="text-2xl font-extrabold tracking-tight">🎵 MRM</a>
+            <div class="flex items-center gap-4">
+                {% block nav_cta %}{% endblock %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Form area -->
+    <main class="flex flex-1 items-center justify-center px-4 py-10">
+        {% block auth_content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-sm text-base-content/60">
+        <div class="mb-2 flex justify-center gap-6">
+            <a class="hover:text-primary" href="{% url 'home' %}">Home</a>
+            <a class="hover:text-primary" href="{% url 'home' %}#features">Features</a>
+            <a class="hover:text-primary" href="{% url 'home' %}#about">About</a>
+        </div>
+        © {% now "Y" %} Music Revenue Manager
+    </footer>
+
+</div>
+{% endblock %}

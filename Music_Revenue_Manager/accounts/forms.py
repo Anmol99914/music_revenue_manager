@@ -1,19 +1,23 @@
-from django.contrib.auth.forms import AuthenticationForm
-from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth import login, authenticate
 from django import forms
+from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 
 User = get_user_model()
+
+# One shared look for every auth input; the styles live in input.css
+INPUT_CLASS = "auth-input"
+
 
 class CustomLoginForm(AuthenticationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        for field in self.fields.values():
+        for name, field in self.fields.items():
             field.widget.attrs.update({
-                'class': 'input input-bordered w-full',
+                "class": INPUT_CLASS,
+                "placeholder": f"Enter your {str(field.label).lower()}",
             })
+
 
 class RegistrationForm(UserCreationForm):
 
@@ -22,8 +26,7 @@ class RegistrationForm(UserCreationForm):
         label="Email Address",
         widget=forms.EmailInput(attrs={
             "placeholder": "Enter your email address",
-            "class": "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500",
-        })
+        }),
     )
 
     class Meta:
@@ -40,19 +43,15 @@ class RegistrationForm(UserCreationForm):
             "username": forms.TextInput(attrs={
                 "placeholder": "Choose a username",
                 "maxlength": 150,
-                "class": "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500",
             }),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields["password1"].widget.attrs.update({
-            "placeholder": "Create a strong password",
-            "class": "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500",
-        })
+        self.fields["password1"].widget.attrs["placeholder"] = "Create a strong password"
+        self.fields["password2"].widget.attrs["placeholder"] = "Enter your password again"
 
-        self.fields["password2"].widget.attrs.update({
-            "placeholder": "Enter your password again",
-            "class": "w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500",
-        })
+        # Same styling on every field
+        for field in self.fields.values():
+            field.widget.attrs["class"] = INPUT_CLASS

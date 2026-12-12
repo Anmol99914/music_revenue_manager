@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}MRM - My Workspaces{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-4xl px-4 py-12">
+    {% if messages %}
+<div class="mb-6 space-y-2">
+    {% for message in messages %}
+    <div role="alert" class="alert {% if message.tags == 'error' %}alert-error{% elif message.tags == 'success' %}alert-success{% else %}alert-info{% endif %}">
+        <span>{{ message }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if invitations %}
+<section class="mb-10 rounded-2xl border border-primary/40 bg-primary/5 p-6">
+    <h2 class="text-xl font-bold">Invitations</h2>
+    <ul class="mt-4 space-y-3">
+        {% for inv in invitations %}
+        <li class="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-base-100 p-4">
+            <div>
+                <p class="font-semibold">{{ inv.workspace.name }}</p>
+                <p class="text-sm text-base-content/70">
+                    Join as {{ inv.get_role_display }}{% if inv.invited_by %}, invited by {{ inv.invited_by.username }}{% endif %}
+                </p>
+            </div>
+            <div class="flex gap-2">
+                <form method="post" action="{% url 'invitation_decline' pk=inv.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline rounded-full">Decline</button>
+                </form>
+                <form method="post" action="{% url 'invitation_accept' pk=inv.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary rounded-full">Accept</button>
+                </form>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="text-4xl font-extrabold tracking-tight">My workspaces</h1>
+        <a href="{% url 'workspace_create' %}" class="btn btn-primary h-12 rounded-full px-7 text-base font-bold">
+            Create workspace
+        </a>
+    </div>
+
+    {% if memberships %}
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+        {% for m in memberships %}
+        <li>
+            <a href="{% url 'workspace_dashboard' slug=m.workspace.slug %}"
+               class="block rounded-2xl border border-base-300 bg-base-100 p-6 transition hover:-translate-y-1 hover:shadow-lg">
+                <h2 class="text-xl font-bold">{{ m.workspace.name }}</h2>
+                <span class="badge badge-primary badge-outline mt-3">{{ m.get_role_display }}</span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <div class="mt-10 rounded-2xl border border-dashed border-base-300 p-12 text-center">
+        <p class="text-xl font-semibold">You don't belong to any workspace yet</p>
+        <p class="mt-2 text-base-content/70">Create one to get started. Invitations will appear here later.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,103 +1,79 @@
-<div class="navbar bg-base-100 text-base-content shadow-sm px-4">
+<div class="navbar sticky top-0 z-40 bg-base-100/90 backdrop-blur border-b border-base-300 px-4">
 
-    <!-- Left: Brand -->
+    <!-- Left: mobile menu + brand -->
     <div class="navbar-start">
-        <a href="/" class="btn btn-ghost text-lg font-bold">
+        {% if user.is_authenticated %}
+        <div class="dropdown lg:hidden">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-square" aria-label="Open menu">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                     viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </div>
+            <ul tabindex="0"
+                class="menu dropdown-content bg-base-100 rounded-box z-50 mt-3 w-52 p-2 shadow-lg border border-base-300">
+                {% include "includes/nav_links.html" %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <a href="{% if user.is_authenticated %}{% url 'workspace_list' %}{% else %}{% url 'home' %}{% endif %}"
+           class="btn btn-ghost text-lg font-bold">
             🎵 MRM
         </a>
     </div>
 
-    <!-- Center: Project Name -->
-    <div class="navbar-center hidden sm:flex">
-        <span class="text-lg font-semibold">
-            Music Revenue Manager
-        </span>
+    <!-- Center: desktop links (logged-in only) -->
+    <div class="navbar-center hidden lg:flex">
+        {% if user.is_authenticated %}
+        <ul class="menu menu-horizontal gap-1">
+            {% include "includes/nav_links.html" %}
+        </ul>
+        {% endif %}
     </div>
 
-    <!-- Right: Actions -->
+    <!-- Right: theme + account -->
     <div class="navbar-end gap-2">
 
-        <!-- Theme Toggle -->
-        <label class="toggle text-base-content">
+        <label class="toggle text-base-content" aria-label="Toggle theme">
             <input id="toggle-switch" type="checkbox" />
-
-            <svg aria-label="sun" xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 24 24">
-                <g stroke="currentColor" stroke-width="2"
-                   stroke-linecap="round" stroke-linejoin="round"
-                   fill="none">
+            <svg aria-label="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <g stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                   stroke-linejoin="round" fill="none">
                     <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41
-                    M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2
-                    M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/>
+                    <path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41
+                             M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/>
                 </g>
             </svg>
-
-            <svg aria-label="moon" xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 24 24">
-                <path d="M12 3a6 6 0 009 9 9 9 0 11-9-9Z"
-                      stroke="currentColor" stroke-width="2"
-                      fill="none"/>
+            <svg aria-label="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 3a6 6 0 009 9 9 9 0 11-9-9Z" stroke="currentColor"
+                      stroke-width="2" fill="none"/>
             </svg>
         </label>
 
         {% if user.is_authenticated %}
-
-            <!-- Account Dropdown -->
-            <div class="dropdown dropdown-end">
-
-                <div tabindex="0" role="button"
-                     class="btn btn-ghost btn-circle avatar placeholder">
-
-                    <div class="bg-primary text-primary-content rounded-full w-10">
-                        <span class="text-lg font-semibold">
-                            {{ user.username|first|upper }}
-                        </span>
-                    </div>
-
+        <div class="dropdown dropdown-end">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar avatar-placeholder"
+                 aria-label="Account menu">
+                <div class="bg-primary text-primary-content rounded-full w-10">
+                    <span class="text-lg font-semibold">{{ user.username|first|upper }}</span>
                 </div>
-
-                <ul tabindex="0"
-                    class="menu dropdown-content bg-base-100 rounded-box z-50 mt-3 w-52 p-2 shadow-lg border border-base-300">
-
-                    <li class="menu-title">
-                        {{ user.username }}
-                    </li>
-
-                    <li>
-                        <a href="{% url 'dashboard' %}">
-                            Dashboard
-                        </a>
-                    </li>
-
-                    <div class="divider my-1"></div>
-
-                    <li>
-                        <form method="post" action="{% url 'logout' %}">
-                            {% csrf_token %}
-                            <button type="submit"
-                                    class="text-error w-full text-left">
-                                Logout
-                            </button>
-                        </form>
-                    </li>
-
-                </ul>
             </div>
-
+            <ul tabindex="0"
+                class="menu dropdown-content bg-base-100 rounded-box z-50 mt-3 w-52 p-2 shadow-lg border border-base-300">
+                <li class="menu-title">{{ user.username }}</li>
+                <li>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="text-error w-full text-left">Logout</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
         {% else %}
-
-            <!-- Guest Actions -->
-            <a href="{% url 'login' %}"
-               class="btn btn-ghost">
-                Login
-            </a>
-
-            <a href="{% url 'register' %}"
-               class="btn btn-primary">
-                Get Started
-            </a>
-
+        <a href="{% url 'login' %}" class="btn btn-ghost">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-primary">Get Started</a>
         {% endif %}
 
     </div>

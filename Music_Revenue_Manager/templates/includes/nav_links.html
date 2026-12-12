@@ -1,0 +1,7 @@
+<li>
+    <a href="{% url 'workspace_list' %}"
+       class="{% if request.resolver_match.url_name == 'workspace_list' %}menu-active{% endif %}">
+        My workspaces
+    </a>
+</li>
+{# Later: Artists, Releases, Revenue, Royalties #}

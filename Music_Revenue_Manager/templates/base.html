@@ -1,11 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth scroll-pt-20">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     {% load static %}
     <link rel="stylesheet" href="{% static 'css/src/output.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <title>{% block title %}Music Revenue Manager{% endblock %}</title>
+    <script>
+    (function () {
+        const saved = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+</script>
 </head>
 
 <body>
@@ -19,7 +29,7 @@
         {% block content %} {% endblock %}
     </div>
 
-    {% block scripts %} 
+    {% comment %} {% block scripts %} 
 <script>
     const themeSwitch = document.getElementById('toggle-switch');
 
@@ -44,7 +54,21 @@ if (themeSwitch) {
 
 </script>
     
-    {% endblock %}
+    {% endblock %} {% endcomment %}
+
+    {% block scripts %}
+<script>
+    const themeSwitch = document.getElementById('toggle-switch');
+    if (themeSwitch) {
+        themeSwitch.checked = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeSwitch.addEventListener('change', () => {
+            const theme = themeSwitch.checked ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        });
+    }
+</script>
+{% endblock %}
 
     {% block footer %}
      <div id="footer">

@@ -1,8 +1,174 @@
 {% extends "base.html" %}
 
-{% block content%}
+{% block title %}Music Revenue Manager | Every stream, split fairly{% endblock %}
 
-<div class = "flex items-center justify-center min-h-screen">
-<h1>Home Page</h1>
-</div>
+{% block navbar %}
+    {% include "includes/public_nav.html" %}
+{% endblock %}
+
+{% block content %}
+<main id="top">
+
+    <!-- 1. HERO -->
+    <section class="relative overflow-hidden"
+             style="background-image: radial-gradient(70% 60% at 85% 10%, rgba(0,115,230,.14), transparent 70%);">
+        <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:py-28">
+
+            <div>
+                <h1 class="text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+                    Every stream,<br>split <span class="text-primary">fairly.</span>
+                </h1>
+                <p class="mt-8 max-w-xl text-xl leading-relaxed text-base-content/70">
+                    Record revenue, share it between contributors and recover expenses,
+                    with calculations you can trust and a full history behind every payout.
+                </p>
+                <div class="mt-10 flex flex-wrap gap-4">
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-big">Get Started</a>
+                    <a href="#features" class="btn btn-outline btn-big">Explore Features</a>
+                </div>
+            </div>
+
+            {# RESERVED: replace this panel with a dashboard screenshot or carousel later #}
+            <div id="hero-showcase">
+                <div class="rounded-3xl p-6 sm:p-10"
+                     style="background-image: linear-gradient(135deg, #0073e6, #0a4fb3);">
+                    <div class="rounded-2xl bg-base-100 p-6 shadow-2xl">
+                        <p class="text-sm font-semibold text-base-content/60">Track revenue</p>
+                        <p class="mt-1 text-3xl font-extrabold">NPR 120,000</p>
+
+                        <div class="mt-6 space-y-4">
+                            <div>
+                                <div class="mb-1 flex justify-between text-sm font-semibold"><span>Artist</span><span>50%</span></div>
+                                <div class="h-3 rounded-full bg-base-200"><div class="h-3 w-1/2 rounded-full bg-primary"></div></div>
+                            </div>
+                            <div>
+                                <div class="mb-1 flex justify-between text-sm font-semibold"><span>Producer</span><span>30%</span></div>
+                                <div class="h-3 rounded-full bg-base-200"><div class="h-3 w-[30%] rounded-full bg-primary/70"></div></div>
+                            </div>
+                            <div>
+                                <div class="mb-1 flex justify-between text-sm font-semibold"><span>Writer</span><span>20%</span></div>
+                                <div class="h-3 rounded-full bg-base-200"><div class="h-3 w-1/5 rounded-full bg-primary/45"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 2. FEATURES -->
+    <section id="features" class="py-24 lg:py-32">
+        <div class="mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-12">
+
+            <div class="lg:col-span-5">
+                <div class="lg:sticky lg:top-32">
+                    <h2 class="text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
+                        Everything royalties need
+                    </h2>
+                    <p class="mt-6 text-xl text-base-content/70">
+                        From the first artist profile to the final settlement, in one place.
+                    </p>
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-big mt-8">Get Started</a>
+                </div>
+            </div>
+
+            <ul class="divide-y divide-base-300 border-y border-base-300 lg:col-span-7">
+                {% for f in features %}
+                <li class="group flex items-center gap-6 py-8">
+                    <div class="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-content">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                             stroke-width="1.5" stroke="currentColor" class="size-7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="{{ f.icon }}" />
+                        </svg>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold transition group-hover:text-primary">{{ f.title }}</h3>
+                        <p class="mt-2 text-lg text-base-content/70">{{ f.text }}</p>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                         stroke="currentColor" class="size-6 shrink-0 text-base-content/30 transition group-hover:translate-x-1 group-hover:text-primary">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                </li>
+                {% endfor %}
+            </ul>
+
+        </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS -->
+    <section id="how-it-works" class="bg-base-200 py-24 lg:py-32">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+            <h2 class="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
+                From setup to clear earnings in six steps
+            </h2>
+
+            <ol class="mt-16 grid gap-x-12 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+                {% for s in steps %}
+                <li class="border-t-2 border-base-content/20 pt-6">
+                    <span class="text-6xl font-extrabold text-primary">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <h3 class="mt-4 text-2xl font-bold">{{ s.title }}</h3>
+                    <p class="mt-2 text-lg text-base-content/70">{{ s.text }}</p>
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </section>
+
+    <!-- 4. ABOUT -->
+    <section id="about" class="py-24 text-white lg:py-32"
+             style="background-image: linear-gradient(135deg, #0073e6, #0a4fb3);">
+        <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2">
+            <div>
+                <h2 class="text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
+                    Independent music deserves clear math.
+                </h2>
+                <p class="mt-8 text-xl leading-relaxed text-white/85">
+                    Independent artists and small labels often track splits in spreadsheets.
+                    When income arrives from many sources and someone has paid for studio time
+                    or distribution up front, it gets hard to say who is owed what.
+                    MRM replaces the guesswork with agreements, recorded revenue and a calculation
+                    history, so every payout can be explained and checked.
+                </p>
+            </div>
+
+            <ul class="divide-y divide-white/25 border-y border-white/25">
+                <li class="py-7">
+                    <h3 class="text-2xl font-bold">Accurate money handling</h3>
+                    <p class="mt-2 text-lg text-white/80">Decimal arithmetic, never floating point, for every amount.</p>
+                </li>
+                <li class="py-7">
+                    <h3 class="text-2xl font-bold">Versioned agreements</h3>
+                    <p class="mt-2 text-lg text-white/80">Change a split without rewriting history.</p>
+                </li>
+                <li class="py-7">
+                    <h3 class="text-2xl font-bold">Fair recoupment</h3>
+                    <p class="mt-2 text-lg text-white/80">Expenses are recovered from each contributor's own share, oldest first.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 5. CALL TO ACTION -->
+    <section class="py-24 text-center lg:py-32">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6">
+            <h2 class="text-5xl font-extrabold leading-tight tracking-tight sm:text-7xl">
+                Ready to see where every rupee goes?
+            </h2>
+            <p class="mx-auto mt-6 max-w-xl text-xl text-base-content/70">
+                Create your account and start managing royalties with confidence.
+            </p>
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+                <a href="{% url 'register' %}" class="btn btn-primary btn-big">Get Started</a>
+                <a href="{% url 'login' %}" class="btn btn-outline btn-big">Sign In</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+{% endblock %}
+
+{% block footer %}
+    {% include "includes/public_footer.html" %}
 {% endblock %}

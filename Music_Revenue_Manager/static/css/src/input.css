@@ -4,6 +4,32 @@
     themes: light --default, dark;
 }
 
+@plugin "daisyui/theme" {
+    name: "light";
+    default: true;
+    --color-primary: #0073e6;
+    --color-primary-content: #ffffff;
+}
+
+@plugin "daisyui/theme" {
+    name: "dark";
+    --color-primary: #3b9bff;
+    --color-primary-content: #00152e;
+}
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Large pill button used for main calls to action */
+@utility btn-big {
+    height: 3.5rem;
+    padding-inline: 2.25rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    border-radius: 9999px;
+}
+
 /* Form spacing */
 .login-form p {
     @apply mb-5;
@@ -14,10 +40,12 @@
     @apply block text-sm font-medium text-gray-700 mb-2;
 }
 
-/* Inputs */
-.login-form p input {
-    @apply w-full px-4 py-3 border border-gray-300 rounded-lg
-           focus:outline-none focus:ring-2 focus:ring-blue-500;
+/* Inputs (login, register and any .login-form page) */
+.login-form p input,
+.auth-input {
+    @apply w-full px-4 py-3.5 border border-gray-300 rounded-xl bg-white text-gray-900
+           placeholder:text-gray-400
+           focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/30;
 }
 
 /* General form errors */

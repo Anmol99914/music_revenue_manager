@@ -1,0 +1,127 @@
+{% extends "workspaces/workspace_base.html" %}
+
+{% block title %}MRM - Members{% endblock %}
+{% block page_title %}Members{% endblock %}
+
+{% block workspace_content %}
+<div class="mx-auto max-w-6xl space-y-8">
+
+    <!-- Members -->
+    <section class="rounded-2xl border border-base-300 bg-base-100 p-6">
+        <h2 class="text-xl font-bold">Members</h2>
+        <div class="mt-4 overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr><th>User</th><th>Email</th><th>Role</th><th>Joined</th></tr>
+                </thead>
+                <tbody>
+                    {% for m in member_list %}
+                    <tr>
+                        <td class="font-semibold">{{ m.user.username }}</td>
+                        <td>{{ m.user.email|default:"-" }}</td>
+                        <td><span class="badge badge-primary badge-outline">{{ m.get_role_display }}</span></td>
+                        <td>{{ m.joined_at|date:"M j, Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+        <!-- Invite -->
+    <section class="rounded-2xl border border-base-300 bg-base-100 p-6">
+        <h2 class="text-xl font-bold">Invite someone</h2>
+        <p class="mt-1 text-base-content/70">They'll see the invitation on their My Workspaces page when they sign in with this email.</p>
+
+        <form method="post" class="mt-6">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="mb-4 rounded-lg bg-red-100 p-3 text-sm text-red-700">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="grid gap-4 sm:grid-cols-[1fr_14rem_auto] sm:items-end">
+                <div>
+                    <label for="{{ form.email.id_for_label }}" class="mb-2 block text-sm font-medium">Email address</label>
+                    {{ form.email }}
+                </div>
+
+                <div>
+                    <div class="mb-2 flex items-center gap-1">
+                        <label for="{{ form.role.id_for_label }}" class="text-sm font-medium">Role</label>
+                        <div class="dropdown dropdown-hover">
+                            <div tabindex="0" role="button" aria-label="What can each role do?"
+                                 class="cursor-help text-base-content/50 transition hover:text-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
+                                </svg>
+                            </div>
+                            <div tabindex="0" class="dropdown-content z-50 mt-1 w-72 rounded-box border border-base-300 bg-base-100 p-3 text-sm shadow-lg">
+                                <ul class="space-y-2">
+                                    {% for r in role_help %}
+                                    <li><span class="font-semibold">{{ r.label }}</span><br><span class="text-base-content/70">{{ r.desc }}</span></li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    {{ form.role }}
+                </div>
+
+                <button type="submit" class="btn btn-primary h-14 rounded-full px-8 text-base font-bold">Send invite</button>
+            </div>
+
+            <!-- Field errors and role hint live below the row so they never shift the alignment -->
+            {% if form.email.errors %}<div class="mt-2 text-sm text-red-600">{{ form.email.errors }}</div>{% endif %}
+            {% if form.role.errors %}<div class="mt-2 text-sm text-red-600">{{ form.role.errors }}</div>{% endif %}
+            <p id="role-hint" class="mt-2 min-h-5 text-sm text-base-content/60 sm:ml-[calc(100%-100%)]"></p>
+        </form>
+
+        {{ role_desc_map|json_script:"role-descriptions" }}
+        <script>
+        (function () {
+            var desc = JSON.parse(document.getElementById("role-descriptions").textContent);
+            var sel = document.getElementById("{{ form.role.id_for_label }}");
+            var hint = document.getElementById("role-hint");
+            function show() { hint.textContent = desc[sel.value] ? "Role: " + desc[sel.value] : ""; }
+            sel.addEventListener("change", show);
+            show();
+        })();
+        </script>
+    </section>
+
+    <!-- Pending invitations -->
+    <section class="rounded-2xl border border-base-300 bg-base-100 p-6">
+        <h2 class="text-xl font-bold">Pending invitations</h2>
+        {% if pending %}
+        <div class="mt-4 overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr><th>Email</th><th>Role</th><th>Expires</th><th></th></tr>
+                </thead>
+                <tbody>
+                    {% for inv in pending %}
+                    <tr>
+                        <td class="font-semibold">{{ inv.email }}</td>
+                        <td>{{ inv.get_role_display }}</td>
+                        <td>{{ inv.expires_at|date:"M j, Y" }}</td>
+                        <td class="text-right">
+                            {% if inv.role in allowed_roles %}
+                            <form method="post" action="{% url 'invitation_revoke' slug=workspace.slug pk=inv.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-ghost btn-sm text-error">Revoke</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="mt-4 text-base-content/60">No pending invitations.</p>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

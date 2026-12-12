@@ -1,70 +1,62 @@
-{% extends 'base.html' %}
+{% extends "auth_base.html" %}
 
 {% block title %}MRM - Register{% endblock %}
 
-{% block navbar %}{% endblock %}
-
-{% block content %}
-
-<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4 py-8">
-
-    <form method="post" action="{% url 'register' %}"
-          class="register-form w-full max-w-md bg-white p-8 rounded-xl shadow-lg">
-
-        {% csrf_token %}
-
-        <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">
-            Create Your Account
-        </h1>
-
-        {% if form.non_field_errors %}
-            <div class="bg-red-100 text-red-700 p-3 rounded-lg mb-4 text-sm">
-                {{ form.non_field_errors }}
-            </div>
-        {% endif %}
-
-        {% for field in form %}
-            <div class="mb-4">
-
-                <label for="{{ field.id_for_label }}"
-                       class="block text-gray-700 font-medium mb-2">
-                    {{ field.label }}
-                </label>
-
-                {{ field }}
-
-                {% if field.help_text %}
-                    <div class="text-gray-500 text-xs mt-1">
-                        {{ field.help_text|safe }}
-                    </div>
-                {% endif %}
-
-                {% if field.errors %}
-                    <div class="text-red-600 text-sm mt-1">
-                        {{ field.errors }}
-                    </div>
-                {% endif %}
-
-            </div>
-        {% endfor %}
-
-        <button type="submit"
-                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">
-            Register
-        </button>
-
-        <p class="text-gray-600 text-center mt-4">
-            Already have an account?
-            <a href="{% url 'login' %}"
-               class="text-blue-600 hover:text-blue-800 font-medium">
-                Login
-            </a>
-        </p>
-
-    </form>
-
-</div>
-
+{% block nav_cta %}
+    <span class="hidden text-[17px] text-base-content/70 sm:inline">Already have an account?</span>
+    <a href="{% url 'login' %}" class="btn btn-outline h-12 rounded-full px-7 text-base font-bold">Sign In</a>
 {% endblock %}
 
-{% block footer %}{% endblock %}
+{% block auth_content %}
+<form method="post" action="{% url 'register' %}"
+      class="register-form w-full max-w-lg rounded-3xl border border-base-300 bg-base-100 p-8 shadow-xl sm:p-10">
+
+    {% csrf_token %}
+
+    <h1 class="text-3xl font-extrabold tracking-tight">Create your account</h1>
+    <p class="mb-8 mt-2 text-base-content/70">Start managing your music royalties with MRM.</p>
+
+    {% if form.non_field_errors %}
+        <div class="mb-4 rounded-lg bg-red-100 p-3 text-sm text-red-700">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    {% for field in form %}
+        <div class="mb-4">
+
+            <label for="{{ field.id_for_label }}"
+                   class="mb-2 block font-medium text-gray-700">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.help_text %}
+                <div class="mt-1 text-xs text-gray-500">
+                    {{ field.help_text|safe }}
+                </div>
+            {% endif %}
+
+            {% if field.errors %}
+                <div class="mt-1 text-sm text-red-600">
+                    {{ field.errors }}
+                </div>
+            {% endif %}
+
+        </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-primary btn-big mt-4 w-full">
+        Create Account
+    </button>
+
+    {# RESERVED: social sign-up options go here later #}
+
+    <p class="mt-5 text-center text-base-content/70">
+        Already have an account?
+        <a href="{% url 'login' %}" class="font-semibold text-primary hover:underline">Login</a>
+    </p>
+
+</form>
+{% endblock %}

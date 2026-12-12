@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="drawer lg:drawer-open">
+    <input id="app-drawer" type="checkbox" class="drawer-toggle" />
+
+    <!-- Main area -->
+    <div class="drawer-content flex min-h-screen flex-col bg-base-200">
+
+        <!-- Top bar -->
+        <header class="navbar sticky top-0 z-30 h-16 min-h-16 border-b border-base-300 bg-base-100 px-4 sm:px-6">
+            <div class="flex flex-1 items-center gap-3">
+                <label for="app-drawer" class="btn btn-ghost btn-square lg:hidden" aria-label="Open sidebar">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </label>
+                <h1 class="text-xl font-bold">{% block page_title %}{% endblock %}</h1>
+            </div>
+
+            <div class="flex items-center gap-2">
+
+                <!-- Theme toggle (wired by the script in base.html) -->
+                <label class="toggle text-base-content" aria-label="Toggle theme">
+                    <input id="toggle-switch" type="checkbox" />
+                    <svg aria-label="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/>
+                        </g>
+                    </svg>
+                    <svg aria-label="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 3a6 6 0 009 9 9 9 0 11-9-9Z" stroke="currentColor" stroke-width="2" fill="none"/>
+                    </svg>
+                </label>
+
+                <!-- Notification bell (placeholder until notifications exist) -->
+                <div class="dropdown dropdown-end">
+                    <div tabindex="0" role="button" class="btn btn-ghost btn-circle" aria-label="Notifications">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+                        </svg>
+                    </div>
+                    <div tabindex="0" class="dropdown-content z-50 mt-3 w-72 rounded-box border border-base-300 bg-base-100 p-5 text-center shadow-lg">
+                        <p class="font-semibold">Notifications</p>
+                        <p class="mt-1 text-sm text-base-content/60">You're all caught up.</p>
+                    </div>
+                </div>
+
+                <!-- Profile -->
+                <div class="dropdown dropdown-end">
+                    <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar avatar-placeholder" aria-label="Account menu">
+                        <div class="w-10 rounded-full bg-primary text-primary-content">
+                            <span class="text-lg font-semibold">{{ user.username|first|upper }}</span>
+                        </div>
+                    </div>
+                    <ul tabindex="0" class="menu dropdown-content z-50 mt-3 w-56 rounded-box border border-base-300 bg-base-100 p-2 shadow-lg">
+                        <li class="menu-title">{{ user.username }}</li>
+                        <li><a href="{% url 'workspace_list' %}">My workspaces</a></li>
+                        <li>
+                            <form method="post" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="w-full text-left text-error">Logout</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page content -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8">
+        {% if messages %}
+        <div class="toast toast-top toast-end z-50 mt-16">
+            {% for message in messages %}
+            <div data-toast data-timeout="{% if message.tags == 'error' %}8000{% else %}4000{% endif %}"
+                role="alert"
+                class="alert {% if message.tags == 'error' %}alert-error{% elif message.tags == 'success' %}alert-success{% else %}alert-info{% endif %} shadow-lg transition-opacity duration-500">
+                <span>{{ message }}</span>
+                <button type="button" data-toast-close class="btn btn-ghost btn-xs btn-circle" aria-label="Dismiss">✕</button>
+            </div>
+            {% endfor %}
+        </div>
+        <script>
+            document.querySelectorAll("[data-toast]").forEach(function (toast) {
+                function dismiss() {
+                    toast.classList.add("opacity-0");
+                    setTimeout(function () { toast.remove(); }, 500);
+                }
+                toast.querySelector("[data-toast-close]").addEventListener("click", dismiss);
+                setTimeout(dismiss, parseInt(toast.dataset.timeout, 10));
+            });
+        </script>
+        {% endif %}
+    {% block workspace_content %}{% endblock %}
+</main>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="drawer-side z-40">
+        <label for="app-drawer" aria-label="Close sidebar" class="drawer-overlay"></label>
+
+        <aside class="flex min-h-full w-72 flex-col border-r border-base-300 bg-base-100">
+
+            <a href="{% url 'workspace_list' %}" class="px-6 pb-2 pt-5 text-2xl font-extrabold tracking-tight">🎵 MRM</a>
+
+            <!-- Workspace switcher -->
+            <div class="dropdown w-full px-4 pt-3">
+                <div tabindex="0" role="button"
+                     class="flex w-full items-center justify-between gap-2 rounded-xl border border-base-300 px-4 py-3 text-left transition hover:border-primary">
+                    <span class="min-w-0">
+                        <span class="block truncate font-bold">{{ request.workspace.name }}</span>
+                        <span class="block text-xs text-base-content/60">{{ request.membership.get_role_display }}</span>
+                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4 shrink-0">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
+                    </svg>
+                </div>
+                <ul tabindex="0" class="menu dropdown-content z-50 mt-2 w-[calc(100%-2rem)] rounded-box border border-base-300 bg-base-100 p-2 shadow-lg">
+                    {% for m in user_workspaces %}
+                    <li>
+                        <a href="{% url 'workspace_dashboard' slug=m.workspace.slug %}"
+                           class="{% if m.workspace_id == request.workspace.id %}menu-active{% endif %}">
+                            {{ m.workspace.name }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                    <li class="mt-1 border-t border-base-300 pt-1">
+                        <a href="{% url 'workspace_create' %}" class="font-semibold text-primary">+ Create workspace</a>
+                    </li>
+                </ul>
+            </div>
+            
+
+            <!-- Navigation -->
+            <ul class="menu w-full gap-1 p-4 text-base">
+                {% include "workspaces/_sidebar_links.html" %}
+            </ul>
+
+            <div class="mt-auto border-t border-base-300 p-4">
+    <a href="{% url 'workspace_list' %}" class="btn btn-ghost w-full justify-start gap-2 font-semibold">
+        ← All workspaces
+    </a>
+</div>
+            
+
+        </aside>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}MRM - Create Workspace{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-lg px-4 py-12">
+    <form method="post" class="login-form rounded-3xl border border-base-300 bg-base-100 p-8 shadow-xl sm:p-10">
+        {% csrf_token %}
+        <h1 class="text-3xl font-extrabold tracking-tight">Create a workspace</h1>
+        <p class="mb-8 mt-2 text-base-content/70">A workspace holds your artists, releases and royalties. You'll be its Owner.</p>
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary btn-big mt-2 w-full">Create Workspace</button>
+        <a href="{% url 'workspace_list' %}" class="mt-4 block text-center font-semibold text-primary hover:underline">Cancel</a>
+    </form>
+</div>
+{% endblock %}
